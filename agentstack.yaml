@@ -1,0 +1,22 @@
+agents:
+  - name: policy-agent
+    entrypoint: a2a_policy_agent.py
+    port: 9999
+    env:
+      POLICY_PDF: ./data/policy.pdf
+  - name: provider-agent
+    entrypoint: a2a_provider_agent.py
+    port: 9997
+    env:
+      DOCTORS_DB: ./data/doctors.json
+  - name: research-agent
+    entrypoint: a2a_research_agent.py
+    port: 9998
+  - name: healthcare-orchestrator
+    entrypoint: a2a_healthcare_agent.py
+    port: 9996
+    depends_on:
+      - policy-agent
+      - provider-agent
+      - research-agent
+
